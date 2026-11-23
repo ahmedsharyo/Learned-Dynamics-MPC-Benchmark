@@ -1,0 +1,7 @@
+seed: 4
+transitions: 512
+training_steps: 50
+evaluation_episodes: 2
+evaluation_horizon: 40
+planning_horizon: 5
+candidates: 16

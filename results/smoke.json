@@ -1,0 +1,29 @@
+{
+  "status": "smoke verification, not main research comparison",
+  "transitions": 512,
+  "training_seconds": 0.03201987501233816,
+  "learned_mpc": {
+    "mean_return": -300.07769548892975,
+    "std_return": 58.216824412345886,
+    "worst_return": -358.29451990127563,
+    "success_rate": 0.0,
+    "latency_ms_median": 0.27625029906630516,
+    "latency_ms_p95": 0.3043215023353696,
+    "returns": [
+      -358.29451990127563,
+      -241.86087107658386
+    ]
+  },
+  "nominal_mpc": {
+    "mean_return": -291.61303329467773,
+    "std_return": 40.19073009490967,
+    "worst_return": -331.8037633895874,
+    "success_rate": 0.0,
+    "latency_ms_median": 0.08166627958416939,
+    "latency_ms_p95": 0.09355361107736826,
+    "returns": [
+      -331.8037633895874,
+      -251.42230319976807
+    ]
+  }
+}
