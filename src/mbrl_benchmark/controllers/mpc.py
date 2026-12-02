@@ -1,5 +1,5 @@
 import numpy as np
-from src.mbrl_benchmark.environments.pendulum import wrap_angle
+from mbrl_benchmark.environments.pendulum import wrap_angle
 
 def mpc_action(state,model=None,horizon=15,candidates=128,seed=0,env=None,uncertainty=0.):
  rng=np.random.default_rng(seed); torque=env.max_torque if env else 2.; acts=rng.uniform(-torque,torque,(candidates,horizon)); s=np.repeat(np.asarray(state)[None,:],candidates,axis=0); cost=np.zeros(candidates)

@@ -1,0 +1,15 @@
+# Optional larger profile for a CUDA-capable machine. --device auto selects CUDA,
+# then Apple MPS, then CPU. Force CUDA with --device cuda to require NVIDIA CUDA.
+seeds: [11, 22, 33, 44, 55]
+transitions: 20000
+training_steps: 1500
+width: 128
+batch_size: 256
+learning_rate: 0.0005
+ensemble_size: 5
+episodes: 10
+horizon: 150
+planning_horizon: 20
+candidates: 512
+uncertainty_penalty: 0.1
+device: auto

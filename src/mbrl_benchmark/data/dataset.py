@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 import numpy as np
-from src.mbrl_benchmark.environments.pendulum import Pendulum,decode_observation
+from mbrl_benchmark.environments.pendulum import Pendulum,decode_observation
 @dataclass
 class Dataset:
  states:np.ndarray; actions:np.ndarray; next_states:np.ndarray; episode_ids:np.ndarray

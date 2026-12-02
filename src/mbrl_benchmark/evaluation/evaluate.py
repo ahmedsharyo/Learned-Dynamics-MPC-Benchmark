@@ -1,6 +1,6 @@
 import time, numpy as np
-from src.mbrl_benchmark.environments.pendulum import Pendulum,decode_observation,wrap_angle
-from src.mbrl_benchmark.controllers.mpc import mpc_action
+from mbrl_benchmark.environments.pendulum import Pendulum,decode_observation,wrap_angle
+from mbrl_benchmark.controllers.mpc import mpc_action
 
 def evaluate(model=None,episodes=3,horizon=80,seed=0,plan_horizon=10,candidates=64,env_kwargs=None,uncertainty=0.,initial_states=None):
  returns=[]; lat=[]; successes=[]

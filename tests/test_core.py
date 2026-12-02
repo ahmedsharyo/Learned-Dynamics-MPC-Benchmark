@@ -1,6 +1,6 @@
 import numpy as np
-from src.mbrl_benchmark.environments.pendulum import wrap_angle,encode_state,decode_observation,Pendulum
-from src.mbrl_benchmark.data.dataset import collect,split_episodes
+from mbrl_benchmark.environments.pendulum import wrap_angle,encode_state,decode_observation,Pendulum
+from mbrl_benchmark.data.dataset import collect,split_episodes
 
 def test_state_roundtrip():
  s=np.array([2.7,.4]); assert np.allclose(decode_observation(encode_state(s)),s)

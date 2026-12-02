@@ -1,5 +1,5 @@
 import numpy as np, torch
-from src.mbrl_benchmark.environments.pendulum import wrap_angle
+from mbrl_benchmark.environments.pendulum import wrap_angle
 
 def rollout_errors(model,data,horizons=(1,5,10,20,40)):
  out={h:[] for h in horizons}

@@ -4,7 +4,7 @@ A Python benchmark for system identification and compute-aware control on Pendul
 
 ## Architecture and plan
 
-Environment/state handling, trajectory datasets, neural models/training, controllers, held-out prediction evaluation, experiment scripts, tests, and report are separated into `src/src.mbrl_benchmark/`. Phase 1 provides a compatible parameterized pendulum simulator and episode-level splits. Phase 2 implements one-step and contiguous multi-step losses. Phase 3 provides matched random-shooting MPC. Phase 4 scripts ensemble comparisons and optional SAC. Phase 5 provides configurable multi-seed runs and pending failure/ablation analyses.
+Environment/state handling, trajectory datasets, neural models/training, controllers, held-out prediction evaluation, experiment scripts, tests, and report are separated into `src/mbrl_benchmark/`. Phase 1 provides a compatible parameterized pendulum simulator and episode-level splits. Phase 2 implements one-step and contiguous multi-step losses. Phase 3 provides matched random-shooting MPC. Phase 4 scripts ensemble comparisons and optional SAC. Phase 5 provides configurable multi-seed runs and pending failure/ablation analyses.
 
 ## Install and run
 
@@ -16,7 +16,7 @@ Python 3.11+ is required. `python -m venv .venv && . .venv/bin/activate && pip i
 - `python scripts/run_benchmark.py` multi-seed main comparison
 - `python scripts/train_sac.py --steps 50000`
 
-Use `configs/smoke.yaml` and `configs/research.yaml` to adjust budgets. Results/checkpoints are written beneath `results/`. Seeds, configs, interactions, training time and online MPC latency are recorded. MPS falls back to CPU if unavailable; CUDA is not required. For reproducibility, preserve config and dataset artifacts. Checkpoint saving exists; optimizer-state resume remains unimplemented.
+Use `configs/smoke.yaml` and `configs/research.yaml` for standard budgets. Optional GPU enhanced profile: `python scripts/run_benchmark.py --config configs/gpu_enhanced.yaml`. Use `--device cuda` to require NVIDIA CUDA, `--device mps` to require Apple MPS, or leave `auto` to select CUDA, MPS, then CPU. The enhanced profile uses larger datasets, networks, batches, ensembles, and planning budgets; it can still be run on CPU but will be much slower. Results/checkpoints are written beneath `results/`. Seeds, configs, interactions, training time and online MPC latency are recorded. Device selection is explicit and validated; `auto` chooses an available accelerator before CPU. For reproducibility, preserve config and dataset artifacts. Checkpoint saving exists; optimizer-state resume remains unimplemented.
 
 ## Scientific scope
 
